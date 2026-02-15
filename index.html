@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body { background: #ffeef2; margin: 0; text-align: center; font-family: 'Poppins', sans-serif; }
+        #card { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .gift-box { font-size: 80px; cursor: pointer; transition: transform 0.3s; }
+        .gift-box:hover { transform: scale(1.1); }
+        #main-content { display: none; padding: 20px; }
+        .photo { width: 80%; border-radius: 15px; border: 5px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin: 20px 0; }
+        h1 { color: #d63384; font-size: 30px; }
+        p { color: #6c757d; font-size: 18px; }
+        canvas { position: fixed; top: 0; left: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div id="card">
+        <div class="gift-box animate__animated animate__bounceIn">🎁</div>
+        <h2 style="color: #ff4d6d;">Aapke liye ek surprise hai!</h2>
+        <p>Box par click karein</p>
+    </div>
+
+    <div id="main-content">
+        <h1 class="animate__animated animate__heartBeat animate__infinite">Happy Birthday! 🎂</h1>
+        <img src="https://via.placeholder.com/300" class="photo" alt="Birthday Photo">
+        <p id="wish-text">Wishing you all the happiness in the world!</p>
+        <audio id="bg-music" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        const gift = document.querySelector('.gift-box');
+        const card = document.getElementById('card');
+        const content = document.getElementById('main-content');
+        const music = document.getElementById('bg-music');
+
+        gift.addEventListener('click', () => {
+            card.style.display = 'none';
+            content.style.display = 'block';
+            music.play();
+            
+            // Confetti Blast (Waisa hi jaisa demo mein tha)
+            var duration = 15 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                confetti(Object.assign({}, defaults, { particleCount: 50, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+            }, 250);
+        });
+    </script>
+</body>
+</html>
